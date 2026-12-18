@@ -7,17 +7,30 @@ and it works offline.
 
 ## Features
 
-- **Charging time** from current to target charge, with the estimated finish time.
-- **Average Curve Factor**: charging time follows the ID. UNYX 06 DC charging curve, limited by
-  your charger's power, with a 5% charging loss.
-- **Cost, energy required, range added** and **total range** at the target charge.
-- **Battery gauge** showing current and added charge, with a dotted 80% mark.
-- **Energy required**: kWh between two charge levels, set with sliders, plus the kWh needed
-  to reach 100%.
-- **kWh ↔ % converter** based on the usable battery capacity.
-- **Price tools**: the cost of a given number of kWh, and how many kWh an amount of money buys.
-- **Light and dark theme** switch.
-- Inputs are **remembered on the device** in `localStorage`.
+Results stay at the top of the screen. Inputs are split into three tabs, so each fits about one
+iPhone screen.
+
+- **Results**:
+  - Charging time and estimated finish time.
+  - Average Curve Factor.
+  - Battery gauge with a dotted 80% mark.
+  - Cost, energy required, range added and total range at the target charge.
+- **Charge tab**:
+  - Battery capacity, charging power and average usage.
+  - Current and target charge sliders.
+  - ID. UNYX 06 charging curve on/off.
+- **Energy tab**:
+  - kWh between two charge levels, and the kWh needed to reach 100%.
+  - kWh ↔ % converter.
+- **Price tab**:
+  - Electricity price and currency.
+  - Two-way pair: type kWh to get the cost, or a cost to get kWh. Shows % of battery, range and
+    resulting charge level.
+- **English and Ukrainian**: English by default; the button next to the theme switch shows the
+  current language (EN or UA). Numbers, money and time follow the language.
+- **Themes**: the theme button opens a menu with Light, Graphite and three dark themes based on
+  Adobe Color palettes (see below).
+- Inputs, language, theme and the open tab are **remembered on the device** in `localStorage`.
 - **Installable and offline** through a web app manifest and a service worker.
 
 ## Defaults
@@ -69,6 +82,42 @@ average for 10→80% and 74.1 kW for 0→100%.
 Unticking **Use Volkswagen ID. UNYX 06 charging curve** switches to constant power:
 `time = energy required / charging power`.
 
+## Themes
+
+| Theme | Source palette (Adobe Color) | Background | Card | Accent |
+|---|---|---|---|---|
+| Light | — | `#e9eaec` | `#f6f6f7` | `#ff4f00` |
+| Graphite | — | `#141517` | `#1d1f22` | `#ff4f00` |
+| Firefly | "firefly": `#363634 #575753 #F2A35E #BF7449 #733F2C` | `#363634` | `#40403d` | `#f2a35e` |
+| Plum night | "why bother": `#1B1431 #FFB265 #F86C4E #8F3740 #23293A` | `#1b1431` | `#23293a` | `#ffb265` |
+| Steel blue | "Dark": `#242840 #80B2F2 #1C2026 #337329 #8C8C88` | `#1c2026` | `#242840` | `#80b2f2` |
+
+Text and muted-text colours are added for readable contrast. To add a theme:
+
+1. Add a `:root[data-mode=<id>]` block in the CSS with `--bg`, `--card`, `--ink`, `--mute`,
+   `--line`, `--track` and `--acc`.
+2. Add `{id, key, bg, acc}` to `THEMES` in the script.
+3. Add the id to the `themes` list in the `<head>` script.
+4. Add the label `key` to both language dictionaries.
+
+## Localization
+
+All interface text lives in the `I18N` object in `index.html`, with one dictionary per language
+(`uk`, `en`). Each dictionary also sets the `locale` used by `Intl.NumberFormat` and the time
+format.
+
+To add or change text:
+
+1. Add the same key to **both** `I18N.uk` and `I18N.en`.
+2. Fixed text: put `data-i18n="key"` on the element, or `data-i18n-aria="key"` for an
+   `aria-label`. `applyLanguage()` fills them in.
+3. Text built in script: use `t('key', {param: value})`. Write placeholders as `{param}` in the
+   dictionary.
+4. Format numbers with the helpers `nf()`, `kwh()`, `km()`, `money()` and `pct()`, so they follow
+   the active language.
+
+Number inputs accept both a decimal point and a decimal comma.
+
 ## Files
 
 | File | Purpose |
@@ -111,7 +160,8 @@ The app opens full screen with its own icon. After the first visit it works with
   `sw.js` (for example `ev-calc-v2`) so phones download the new files.
 - Saved inputs use the `localStorage` key `ev-calc-v3`. When a default must replace a value
   people have already saved, add a new key and list the old one in `OLD_KEYS` with the fields
-  to reset.
+  to reset. Language, theme and the open tab are stored separately as `ev-lang`, `ev-theme` and
+  `ev-tab`.
 
 ## Notes
 
