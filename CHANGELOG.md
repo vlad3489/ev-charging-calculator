@@ -7,6 +7,34 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Range labels above the battery gauge: km for 0% → current charge, current → 80% and
+  80% → 100% (merged into current → 100% from 80% up). Labels stay inside the card and
+  stack in two rows when they would overlap.
+- Bracket below the gauge with the km added from current to target charge: accent-coloured
+  lines go down from the current and target charge to a label right under the scale.
+- Second bracket from 0% to the target charge, labelled "Total range at X%" with the km
+  below it.
+- Bracket lines are dotted like the 80% mark and centred on the edges of the orange part;
+  the end lines fade out towards the bar.
+- Settings panel behind a new sliders button in the header, holding "ID. UNYX 06 charging
+  curve" (moved from the Charge tab) and "Hide range labels above the bar" (on by default,
+  labels hidden) and the "Reset to defaults" button (moved from the bottom of the page).
+  Escape or a tap outside closes it.
+- Range labels are worked out from rounded totals, so they always add up to the total range.
+
+### Changed
+
+- Energy is shown with up to 2 decimals (for example 50.05 kWh instead of 50.1), so the shown
+  energy times the price matches the shown cost.
+
+### Removed
+
+- "Range added" result card, now shown by the label below the gauge.
+- The "20% → 80%" text in the middle of the gauge scale, now part of that label.
+- "Total range at X%" result card, now shown by the 0% → target bracket.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

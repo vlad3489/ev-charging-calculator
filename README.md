@@ -13,12 +13,21 @@ iPhone screen.
 - **Results**:
   - Charging time and estimated finish time.
   - Average Curve Factor.
-  - Battery gauge with a dotted 80% mark.
-  - Cost, energy required, range added and total range at the target charge.
+  - Battery gauge with a dotted 80% mark, and range labels above it: km you have now
+    (0% → current), km from current to 80%, and km from 80% to 100%. From 80% current charge
+    up, the last two merge into one current → 100% label. Labels that would overlap stack in two rows.
+    The **Hide range labels above the bar** setting hides them (on by default, so they are hidden until you untick it).
+  - Below the gauge, two dotted brackets whose end lines fade out towards the bar: km added
+    from current to target charge (accent colour, the orange part), and "Total range at X%"
+    from 0% to the target.
+  - Cost and energy required.
 - **Charge tab**:
   - Battery capacity, charging power and average usage.
   - Current and target charge sliders.
+- **Settings** (sliders button in the header, next to the theme button):
   - ID. UNYX 06 charging curve on/off.
+  - Hide range labels above the bar.
+  - Reset to defaults.
 - **Energy tab**:
   - kWh between two charge levels, and the kWh needed to reach 100%.
   - kWh ↔ % converter.
@@ -50,7 +59,7 @@ iPhone screen.
 |---|---|
 | Energy required | capacity × (target % − current %) / 100 |
 | Cost | energy required × price |
-| Range added | energy required / average usage × 100 |
+| Range of a gauge segment (a% → b%) | capacity × (b − a) / 100 / average usage × 100 |
 | Total range | capacity × target % / 100 / average usage × 100 |
 | Cost of N kWh | N × price |
 | kWh for an amount | amount / price |
@@ -79,7 +88,7 @@ A factor of 0.95 means the curve never limited the charge (for example on AC). L
 the car slowed charging for part of the range. At 175 kW, the results match evkx: 93.6 kW
 average for 10→80% and 74.1 kW for 0→100%.
 
-Unticking **Use Volkswagen ID. UNYX 06 charging curve** switches to constant power:
+Unticking **ID. UNYX 06 charging curve** in Settings switches to constant power:
 `time = energy required / charging power`.
 
 ## Themes
