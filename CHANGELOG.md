@@ -26,6 +26,9 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Current and target charge sliders moved to the top of the Charge tab, above the battery fields.
+- The "Energy" tab is renamed "Energy converter" ("Конвертер енергії"). The tab bar sizes it to
+  fit its label, so every tab label stays on one line, down to 320 px wide screens.
 - Energy is shown with up to 2 decimals (for example 50.05 kWh instead of 50.1), so the shown
   energy times the price matches the shown cost.
 

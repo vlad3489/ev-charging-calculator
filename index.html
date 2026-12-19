@@ -89,9 +89,10 @@ h1{font-size:clamp(22px,6vw,32px);line-height:1.1;font-weight:500;margin:0;lette
 .stat small{display:block;color:var(--mute);font-size:13px}
 .stat strong{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 .stat strong.acc{color:var(--acc)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:14px 0;background:var(--track);border-radius:14px}
-.tabs button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;padding:4px;margin:14px 0;background:var(--track);border-radius:14px}
+.tabs button{min-height:44px;padding:0 14px;white-space:nowrap;border:0;border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.18)}
+@media (max-width:360px){.tabs button{padding:0 6px;font-size:14px}}
 [role=tabpanel][hidden]{display:none}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 label{display:block;font-size:14px;color:var(--mute)}
@@ -158,17 +159,17 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
   <div class="tabs" role="tablist" id="tabs">
     <button type="button" role="tab" id="tab-charge" data-tab="charge" aria-controls="panel-charge" data-i18n="tabCharge">Charge</button>
-    <button type="button" role="tab" id="tab-energy" data-tab="energy" aria-controls="panel-energy" data-i18n="tabEnergy">Energy</button>
+    <button type="button" role="tab" id="tab-energy" data-tab="energy" aria-controls="panel-energy" data-i18n="tabEnergy">Energy converter</button>
     <button type="button" role="tab" id="tab-price" data-tab="price" aria-controls="panel-price" data-i18n="tabPrice">Price</button>
   </div>
 
   <section role="tabpanel" id="panel-charge" aria-labelledby="tab-charge">
     <div class="fields">
+      <div class="slide wide"><label for="from"><span data-i18n="current">Current charge</span><b id="fromV">20%</b></label><input id="from" type="range" min="0" max="100" step="1" value="20"></div>
+      <div class="slide wide"><label for="to"><span data-i18n="target">Target charge</span><b id="toV">80%</b></label><input id="to" type="range" min="0" max="100" step="1" value="80"></div>
       <div><label for="cap" data-i18n="capacity">Usable battery capacity</label><div class="inp"><input id="cap" type="text" inputmode="decimal" value="77"><em data-i18n="uKwh">kWh</em></div></div>
       <div><label for="usage" data-i18n="usage">Average usage</label><div class="inp"><input id="usage" type="text" inputmode="decimal" value="15.5"><em data-i18n="uUsage">kWh/100 km</em></div></div>
       <div><label for="power" data-i18n="power">Charging power</label><div class="inp"><input id="power" type="text" inputmode="decimal" value="80"><em data-i18n="uKw">kW</em></div></div>
-      <div class="slide wide"><label for="from"><span data-i18n="current">Current charge</span><b id="fromV">20%</b></label><input id="from" type="range" min="0" max="100" step="1" value="20"></div>
-      <div class="slide wide"><label for="to"><span data-i18n="target">Target charge</span><b id="toV">80%</b></label><input id="to" type="range" min="0" max="100" step="1" value="80"></div>
     </div>
   </section>
 
@@ -247,7 +248,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       doneAround: 'готово близько {t}', targetAbove: 'ціль має бути більшою за поточний заряд',
       curveLine: 'Середній коефіцієнт кривої <b>{f}</b> · у батарею в середньому <b>{kw}</b>',
       curveOff: 'Криву вимкнено: постійна потужність',
-      tabCharge: 'Заряд', tabEnergy: 'Енергія', tabPrice: 'Ціна',
+      tabCharge: 'Заряд', tabEnergy: 'Конвертер енергії', tabPrice: 'Ціна',
       capacity: 'Корисна ємність батареї', power: 'Потужність зарядки',
       current: 'Поточний заряд', target: 'Цільовий заряд',
       usage: 'Середнє споживання', curveLabel: 'Крива зарядки ID. UNYX 06', hideSegsLabel: 'Сховати підписи запасу ходу над шкалою',
@@ -273,7 +274,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
       doneAround: 'done around {t}', targetAbove: 'target must be above current charge',
       curveLine: 'Average curve factor <b>{f}</b> · avg <b>{kw}</b> into battery',
       curveOff: 'Charging curve off: constant power',
-      tabCharge: 'Charge', tabEnergy: 'Energy', tabPrice: 'Price',
+      tabCharge: 'Charge', tabEnergy: 'Energy converter', tabPrice: 'Price',
       capacity: 'Usable battery capacity', power: 'Charging power',
       current: 'Current charge', target: 'Target charge',
       usage: 'Average usage', curveLabel: 'ID. UNYX 06 charging curve', hideSegsLabel: 'Hide range labels above the bar',

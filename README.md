@@ -22,13 +22,13 @@ iPhone screen.
     from 0% to the target.
   - Cost and energy required.
 - **Charge tab**:
-  - Battery capacity, charging power and average usage.
-  - Current and target charge sliders.
+  - Current and target charge sliders, at the top of the tab.
+  - Battery capacity, average usage and charging power.
 - **Settings** (sliders button in the header, next to the theme button):
   - ID. UNYX 06 charging curve on/off.
   - Hide range labels above the bar.
   - Reset to defaults.
-- **Energy tab**:
+- **Energy converter tab**:
   - kWh between two charge levels, and the kWh needed to reach 100%.
   - kWh ↔ % converter.
 - **Price tab**:
