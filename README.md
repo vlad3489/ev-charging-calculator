@@ -13,28 +13,34 @@ iPhone screen.
 - **Results**:
   - Charging time and estimated finish time.
   - Average Curve Factor.
-  - Battery gauge with a dotted 80% mark, and range labels above it: km you have now
-    (0% → current), km from current to 80%, and km from 80% to 100%. From 80% current charge
+  - Battery gauge with a dotted 80% mark, and range labels above it, each with km and kWh:
+    what you have now (0% → current), current to 80%, and 80% to 100%. From 80% current charge
     up, the last two merge into one current → 100% label. Labels that would overlap stack in two rows.
-    The **Hide range labels above the bar** setting hides them (on by default, so they are hidden until you untick it).
-  - Below the gauge, two dotted brackets whose end lines fade out towards the bar: km added
-    from current to target charge (accent colour, the orange part), and "Total range at X%"
-    from 0% to the target.
-  - Cost and energy required.
+    On top, a "Full range, 100% → 0%" label with km and kWh for a full battery sits on a dotted
+    bracket across the whole bar.
+    The **Hide range labels** setting hides all of them (on by default, so they are
+    hidden until you untick it).
+  - Below the gauge, dotted brackets whose end lines fade out towards the bar: km added
+    from current to target charge (accent colour, the orange part) and "Total range at X%"
+    from 0% to the target. Each label sits in a dotted capsule on its line, so the line runs
+    into the label and out the other side.
+  - Cost and energy required, both in the accent colour.
 - **Charge tab**:
   - Current and target charge sliders, at the top of the tab.
   - Battery capacity, average usage and charging power.
 - **Settings** (sliders button in the header, next to the theme button):
   - ID. UNYX 06 charging curve on/off.
-  - Hide range labels above the bar.
+  - Hide range labels.
   - Reset to defaults.
-- **Energy converter tab**:
+- **Converter tab**:
   - kWh between two charge levels, and the kWh needed to reach 100%.
   - kWh ↔ % converter.
+  - "kWh ↔ cost" two-way pair: type kWh to get the cost, or a cost to get kWh. Below it, one
+    line shows the % of battery and the range, for example "54.5% of battery · 175 km". Uses the price from the Price tab.
+  - In both pairs, the arrows button between the fields swaps their sides; each order is
+    remembered on the device.
 - **Price tab**:
-  - Electricity price and currency.
-  - Two-way pair: type kWh to get the cost, or a cost to get kWh. Shows % of battery, range and
-    resulting charge level.
+  - Price per kWh, labelled with the chosen currency (for example "Price ₴/kWh"), and currency.
 - **English and Ukrainian**: English by default; the button next to the theme switch shows the
   current language (EN or UA). Numbers, money and time follow the language.
 - **Themes**: the theme button opens a menu with Light, Graphite and three dark themes based on

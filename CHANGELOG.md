@@ -19,16 +19,34 @@ project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Bracket lines are dotted like the 80% mark and centred on the edges of the orange part;
   the end lines fade out towards the bar.
 - Settings panel behind a new sliders button in the header, holding "ID. UNYX 06 charging
-  curve" (moved from the Charge tab) and "Hide range labels above the bar" (on by default,
+  curve" (moved from the Charge tab) and "Hide range labels" (on by default,
   labels hidden) and the "Reset to defaults" button (moved from the bottom of the page).
   Escape or a tap outside closes it.
+- Range labels above the gauge also show the kWh for each part.
+- "Full range, 100% → 0%" label above the range labels, with the km and kWh for a full
+  battery, on a dotted bracket across the whole bar. Like the other labels above the bar, it
+  shows only when "Hide range labels" is unticked.
+- Arrows button in the Converter tab that swaps the Energy and Share of battery fields
+  (the heading flips to match). The order is remembered on the device.
+- The Energy and Cost fields get the same layout: a "kWh ↔ cost" heading and an arrows
+  button between them that swaps their sides, remembered on the device.
 - Range labels are worked out from rounded totals, so they always add up to the total range.
 
 ### Changed
 
+- Labels of the brackets below the gauge sit in a dotted capsule centred on their line,
+  instead of a box with an arrow under the line, so the line flows into the label.
+- Range labels no longer have a "+" before the km.
+- "Energy required" under the gauge uses the accent colour, like Cost.
 - Current and target charge sliders moved to the top of the Charge tab, above the battery fields.
-- The "Energy" tab is renamed "Energy converter" ("Конвертер енергії"). The tab bar sizes it to
+- The "Energy" tab is renamed "Converter" ("Конвертер"). The tab bar sizes the middle tab to
   fit its label, so every tab label stays on one line, down to 320 px wide screens.
+- The "kWh ↔ cost" section moved from the Price tab to the Converter tab. The Price tab now
+  holds only the price and currency.
+- The line under the kWh ↔ cost fields shows only the % of battery and the range
+  ("54.5% of battery · 175 km"); the resulting charge level and the "battery full" note are gone.
+- "Electricity price" is now "Price ₴/kWh" ("Ціна ₴/кВт·год"), following the chosen
+  currency. The "/ kWh" unit inside the field is gone, since the label now says it.
 - Energy is shown with up to 2 decimals (for example 50.05 kWh instead of 50.1), so the shown
   energy times the price matches the shown cost.
 
